@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste de Nível - Nosso Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080f;
+      --surface: rgba(17, 20, 38, 0.94);
+      --surface-2: #0a0d1a;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --purple: #7c3aed;
+      --blue: #38bdf8;
+      --blue-strong: #2563eb;
+      --green: #34d399;
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(124, 58, 237, 0.16), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 82%, rgba(37, 99, 235, 0.15), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 8, 15, 0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .header-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(17, 20, 38, 0.94) 0%, rgba(12, 15, 29, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow:
+        0 24px 60px -15px rgba(3, 4, 10, 0.75),
+        inset 0 0 0 1px rgba(139, 92, 246, 0.08);
+      animation: fadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 44px;
+      }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .eyebrow {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    h1, h2 {
+      font-family: "Outfit", sans-serif;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    h1 {
+      margin-top: 12px;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .form-group {
+      margin-top: 32px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .input-row {
+        flex-direction: row;
+      }
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #090b16;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--danger);
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.45), 0 0 20px -6px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.15);
+      color: #a7f3d0;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #fff;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    .start-highlights {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .start-highlights {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .highlight-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: #a78bfa;
+    }
+
+    .highlight-title {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .highlight-desc {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Tela 2 - Perguntas */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      margin-top: 10px;
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b5cf6, #6366f1, #38bdf8);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .question-title {
+      margin-top: 28px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .question-helper {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .scale-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .scale-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (min-width: 720px) {
+      .scale-grid {
+        grid-template-columns: repeat(11, 1fr);
+      }
+    }
+
+    .scale-btn {
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scale-btn:hover {
+      border-color: rgba(167, 139, 250, 0.65);
+      background: rgba(124, 58, 237, 0.15);
+      color: #fff;
+    }
+
+    .scale-btn.selected {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(56, 189, 248, 0.35));
+      color: #fff;
+      box-shadow: 0 0 20px -4px rgba(56, 189, 248, 0.55);
+    }
+
+    .scale-labels {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .options-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(10, 13, 26, 0.9);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(167, 139, 250, 0.6);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--blue);
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(56, 189, 248, 0.2));
+      color: #fff;
+      box-shadow: 0 0 22px -6px rgba(56, 189, 248, 0.45);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--blue);
+      color: #07080f;
+    }
+
+    .quiz-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: #fff;
+    }
+
+    .btn-next-inline {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.15);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Tela 3 - Resultado */
+    .role-title {
+      margin-top: 10px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .metrics-grid {
+      margin-top: 28px;
+      padding: 22px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .metric-right {
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 32px;
+      }
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      margin-top: 4px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .metric-detail {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .quote-box {
+      margin-top: 26px;
+    }
+
+    .quote-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #c4b5fd;
+    }
+
+    .quote-text {
+      margin-top: 8px;
+      font-size: 1.12rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .result-actions {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">Teste de Nível <span>·</span> Nosso Time</div>
+      <div class="header-meta" id="header-meta">6 perguntas · menos de 2 min</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- TELA 1 - INÍCIO -->
+      <section id="screen-start" class="card">
+        <p class="eyebrow">Diagnóstico de perfil do time</p>
+        <h1>Descubra onde você se encaixa no time</h1>
+        <p class="subtitle">Responda com sinceridade, leva menos de 2 minutos</p>
+
+        <form id="start-form" class="form-group" novalidate>
+          <label for="member-name">Seu nome</label>
+          <div class="input-row">
+            <input id="member-name" type="text" placeholder="Digite seu nome" maxlength="60" autocomplete="name" />
+            <button type="submit" class="btn-primary">Começar Teste →</button>
+          </div>
+          <p id="name-error" class="error-msg hidden" role="alert">Digite seu nome para começar o teste.</p>
+        </form>
+
+        <div class="start-highlights">
+          <div>
+            <div class="highlight-num">01</div>
+            <div class="highlight-title">Nível técnico real</div>
+            <div class="highlight-desc">Avalie sua segurança prática de 0 a 10.</div>
+          </div>
+          <div>
+            <div class="highlight-num">02</div>
+            <div class="highlight-title">Cargo ideal no time</div>
+            <div class="highlight-desc">Front-End, Back-End, Design, Vendas ou Marketing.</div>
+          </div>
+          <div>
+            <div class="highlight-num">03</div>
+            <div class="highlight-title">Ritmo e entregas</div>
+            <div class="highlight-desc">Alinhe horas semanais e meta de modelos.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2 - PERGUNTAS -->
+      <section id="screen-quiz" class="card hidden">
+        <div class="progress-header">
+          <span>Pergunta <strong id="step-current" class="mono">1</strong> de <strong class="mono">6</strong></span>
+          <span id="step-percent" class="mono" style="color: #7dd3fc;">17%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <h2 id="question-title" class="question-title"></h2>
+        <p id="question-helper" class="question-helper"></p>
+
+        <div id="question-body"></div>
+
+        <div class="quiz-footer">
+          <button type="button" id="btn-back" class="btn-ghost">← Voltar</button>
+          <button type="button" id="btn-next" class="btn-next-inline hidden">Próxima →</button>
+        </div>
+      </section>
+
+      <!-- TELA 3 - RESULTADO -->
+      <section id="screen-result" class="card hidden">
+        <p class="eyebrow" id="result-name-label"></p>
+        <h1 id="result-role" class="role-title"></h1>
+        <p id="result-summary" class="subtitle"></p>
+
+        <div class="metrics-grid">
+          <div>
+            <div class="metric-label">Nível técnico</div>
+            <div id="result-tech" class="metric-value"></div>
+            <div id="result-tech-detail" class="metric-detail"></div>
+          </div>
+          <div class="metric-right">
+            <div class="metric-label">Nível de comprometimento</div>
+            <div id="result-commitment" class="metric-value"></div>
+            <div id="result-commitment-detail" class="metric-detail"></div>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-label">Mensagem para você</div>
+          <p id="result-quote" class="quote-text"></p>
+        </div>
+
+        <div class="result-actions">
+          <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            Compartilhar no WhatsApp
+          </a>
+          <button type="button" id="btn-restart" class="btn-primary">
+            Fazer o teste novamente
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "skillScore",
+        prompt: "De 0 a 10, quanto você se sente confortável para fazer um site sozinho hoje?",
+        helper: "Considere desde montar a página até colocar no ar.",
+        type: "scale"
+      },
+      {
+        id: "specialty",
+        prompt: "O que você mais sabe fazer?",
+        helper: "Escolha a área em que você sente mais facilidade hoje.",
+        type: "choice",
+        options: [
+          "Parte visual",
+          "Parte de sistema, agendamento, login",
+          "Design, cores, logo",
+          "Conversar e vender",
+          "Gravar e editar vídeos"
+        ]
+      },
+      {
+        id: "contacts",
+        prompt: "Você conhece alguém que tem comércio? Barbearia, salão, lanchonete, loja?",
+        helper: "",
+        type: "choice",
+        options: [
+          "Sim, conheço vários",
+          "Sim, conheço 1 ou 2",
+          "Não conheço nenhum"
+        ]
+      },
+      {
+        id: "pitchVideo",
+        prompt: "Se a gente te der um vídeo pronto do modelo, você conseguiria mostrar para um dono de comércio essa semana?",
+        helper: "",
+        type: "choice",
+        options: [
+          "Sim, na hora",
+          "Sim, com um pouco de vergonha",
+          "Não, prefiro não vender"
+        ]
+      },
+      {
+        id: "hours",
+        prompt: "Quantas horas por semana você consegue dedicar de verdade para o time?",
+        helper: "",
+        type: "choice",
+        options: [
+          "Mais de 10h",
+          "De 5h a 10h",
+          "De 2h a 5h",
+          "Menos de 2h"
+        ]
+      },
+      {
+        id: "weeklyCommitment",
+        prompt: "Você topa entregar 1 modelo por semana?",
+        helper: "",
+        type: "choice",
+        options: [
+          "Sim, com certeza",
+          "Sim, se for simples",
+          "Prefiro ajudar em outra coisa"
+        ]
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    let memberName = "";
+    let currentStep = 0;
+    let answers = {};
+    let advanceTimer = null;
+
+    const screenStart = document.getElementById("screen-start");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+    const headerMeta = document.getElementById("header-meta");
+    const nameInput = document.getElementById("member-name");
+    const nameError = document.getElementById("name-error");
+
+    function showScreen(target) {
+      screenStart.classList.add("hidden");
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      target.classList.remove("hidden");
+    }
+
+    document.getElementById("start-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameError.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+      memberName = val;
+      nameError.classList.add("hidden");
+      currentStep = 0;
+      renderQuestion();
+      showScreen(screenQuiz);
+    });
+
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim()) {
+        nameError.classList.add("hidden");
+      }
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const percent = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
+
+      headerMeta.textContent =
+        String(currentStep + 1).padStart(2, "0") + " / " + String(QUESTIONS.length).padStart(2, "0");
+
+      document.getElementById("step-current").textContent = currentStep + 1;
+      document.getElementById("step-percent").textContent = percent + "%";
+      document.getElementById("progress-fill").style.width = percent + "%";
+      document.getElementById("question-title").textContent = q.prompt;
+
+      const helperEl = document.getElementById("question-helper");
+      helperEl.textContent = q.helper || "";
+      helperEl.classList.toggle("hidden", !q.helper);
+
+      const body = document.getElementById("question-body");
+      body.innerHTML = "";
+
+      const selectedVal = answers[q.id];
+
+      if (q.type === "scale") {
+        const grid = document.createElement("div");
+        grid.className = "scale-grid";
+
+        for (let i = 0; i <= 10; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scale-btn" + (selectedVal === i ? " selected" : "");
+          btn.textContent = i;
+          btn.addEventListener("click", function () {
+            selectAnswer(q.id, i);
+          });
+          grid.appendChild(btn);
+        }
+
+        const labels = document.createElement("div");
+        labels.className = "scale-labels";
+        const left = document.createElement("span");
+        left.textContent = "0 · Nunca fiz um site";
+        const right = document.createElement("span");
+        right.textContent = "10 · Faço sozinho com segurança";
+        labels.appendChild(left);
+        labels.appendChild(right);
+
+        body.appendChild(grid);
+        body.appendChild(labels);
+      } else {
+        const list = document.createElement("div");
+        list.className = "options-list";
+
+        q.options.forEach(function (opt, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (selectedVal === opt ? " selected" : "");
+
+          const letter = document.createElement("span");
+          letter.className = "option-letter";
+          letter.textContent = LETTERS[idx];
+
+          const text = document.createElement("span");
+          text.textContent = opt;
+
+          btn.appendChild(letter);
+          btn.appendChild(text);
+          btn.addEventListener("click", function () {
+            selectAnswer(q.id, opt);
+          });
+
+          list.appendChild(btn);
+        });
+
+        body.appendChild(list);
+      }
+
+      document.getElementById("btn-back").textContent =
+        currentStep === 0 ? "← Voltar ao início" : "← Pergunta anterior";
+
+      const btnNext = document.getElementById("btn-next");
+      btnNext.classList.toggle("hidden", selectedVal === undefined);
+      btnNext.textContent =
+        currentStep === QUESTIONS.length - 1 ? "Ver resultado →" : "Próxima →";
+    }
+
+    function selectAnswer(id, value) {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      answers[id] = value;
+      renderQuestion();
+
+      advanceTimer = setTimeout(function () {
+        if (currentStep < QUESTIONS.length - 1) {
+          currentStep++;
+          renderQuestion();
+        } else {
+          renderResult();
+          showScreen(screenResult);
+        }
+      }, 210);
+    }
+
+    document.getElementById("btn-back").addEventListener("click", function () {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      } else {
+        headerMeta.textContent = "6 perguntas · menos de 2 min";
+        showScreen(screenStart);
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", function () {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        renderResult();
+        showScreen(screenResult);
+      }
+    });
+
+    function analyzeProfile() {
+      const score = Number(answers.skillScore || 0);
+      const spec = answers.specialty;
+      const contacts = answers.contacts;
+      const pitch = answers.pitchVideo;
+      const hours = answers.hours;
+      const weekly = answers.weeklyCommitment;
+
+      const firstName = memberName.split(/\s+/)[0];
+      const techLevel = score >= 7 ? "Avançado" : score >= 5 ? "Intermediário" : "Iniciante";
+
+      const hoursPts = { "Mais de 10h": 3, "De 5h a 10h": 2, "De 2h a 5h": 1, "Menos de 2h": 0 }[hours] || 0;
+      const weeklyPts = { "Sim, com certeza": 2, "Sim, se for simples": 1, "Prefiro ajudar em outra coisa": 0 }[weekly] || 0;
+      const totalPts = hoursPts + weeklyPts;
+      const commitment = totalPts >= 4 ? "Alto" : totalPts >= 2 ? "Médio" : "Baixo";
+
+      const hasHigh = score >= 7;
+      const hasLow = score <= 4;
+      const hasContacts = contacts !== "Não conheço nenhum";
+      const hasManyContacts = contacts === "Sim, conheço vários";
+      const willingToSell = pitch !== "Não, prefiro não vender";
+      const hasGoodHours = hours === "Mais de 10h" || hours === "De 5h a 10h";
+
+      let role = "Marketing / Apoio";
+
+      if (spec === "Parte visual" && hasHigh) {
+        role = "Desenvolvimento Front-End";
+      } else if (spec === "Parte de sistema, agendamento, login" && hasHigh) {
+        role = "Desenvolvimento Back-End / Sistemas";
+      } else if (spec === "Design, cores, logo") {
+        role = "Design / UI";
+      } else if (spec === "Conversar e vender" && hasContacts && willingToSell) {
+        role = "Captação / Vendas";
+      } else if (spec === "Gravar e editar vídeos") {
+        role = "Marketing / Divulgação";
+      } else if (hasLow && (hasManyContacts || (hasContacts && hasGoodHours)) && hasGoodHours && willingToSell) {
+        role = "Captação / Vendas";
+      } else if (hasLow && !willingToSell) {
+        role = "Marketing / Apoio";
+      } else if (spec === "Parte visual" && score >= 5) {
+        role = "Desenvolvimento Front-End";
+      } else if (spec === "Parte de sistema, agendamento, login" && score >= 5) {
+        role = "Desenvolvimento Back-End / Sistemas";
+      } else if (spec === "Conversar e vender" && willingToSell) {
+        role = "Captação / Vendas";
+      } else if (hasLow && hasContacts && willingToSell) {
+        role = "Captação / Vendas";
+      }
+
+      const details = {
+        "Desenvolvimento Front-End": {
+          summary: "Construção das páginas, layout responsivo, animações e experiência visual que o cliente vê na tela.",
+          quote: techLevel === "Avançado"
+            ? firstName + ", você tem o domínio visual e técnico ideal para o Front-End — é quem transforma ideias em sites bonitos e rápidos."
+            : firstName + ", você tem ótima base visual para crescer no Front-End — com os modelos do time, sua evolução vai ser muito rápida."
+        },
+        "Desenvolvimento Back-End / Sistemas": {
+          summary: "Estruturação de login, agendamentos, banco de dados, integrações e regras que fazem o sistema rodar.",
+          quote: techLevel === "Avançado"
+            ? firstName + ", você é o pilar técnico do time — sua capacidade de estruturar sistemas e agendamentos gera muito valor para os clientes."
+            : firstName + ", você já pensa como desenvolvedor de sistemas — focando em login e agendamentos, vai agregar demais ao time."
+        },
+        "Design / UI": {
+          summary: "Criação da identidade visual dos modelos, paleta de cores, logotipos, tipografia e protótipos de tela.",
+          quote: firstName + ", você tem o olhar criativo que faz nossos projetos se destacarem — é quem dá cara profissional para cada comércio."
+        },
+        "Captação / Vendas": {
+          summary: "Conexão direta com donos de comércios locais, apresentação dos vídeos dos modelos e fechamento de novos clientes.",
+          quote: pitch === "Sim, na hora"
+            ? firstName + ", você é o perfil perfeito para Captação — você tem contato e coragem para vender e colocar nossos projetos na rua."
+            : firstName + ", você tem os contatos certos para Captação — com nossos vídeos prontos em mãos, mostrar para os comércios vai ser muito mais fácil."
+        },
+        "Marketing / Divulgação": {
+          summary: "Produção e edição de vídeos curtos, demonstrações dos modelos e conteúdo que atrai novos comércios.",
+          quote: firstName + ", você domina o formato que mais vende hoje — seus vídeos vão abrir portas e dar munição para o time inteiro fechar clientes."
+        },
+        "Marketing / Apoio": {
+          summary: "Suporte na divulgação, pesquisa de comércios, organização de demandas e apoio estratégico enquanto ganha ritmo técnico.",
+          quote: firstName + ", todo time forte precisa de retaguarda — você pode apoiar na divulgação e organização enquanto ganha segurança para assumir novos desafios."
+        }
+      };
+
+      return {
+        role,
+        summary: details[role].summary,
+        quote: details[role].quote,
+        techLevel,
+        commitment,
+        score,
+        hours,
+        weekly
+      };
+    }
+
+    function renderResult() {
+      const res = analyzeProfile();
+      headerMeta.textContent = "Análise concluída";
+
+      document.getElementById("result-name-label").textContent = "Perfil analisado · " + memberName;
+      document.getElementById("result-role").textContent = res.role;
+      document.getElementById("result-summary").textContent = res.summary;
+      document.getElementById("result-tech").textContent = res.techLevel;
+      document.getElementById("result-tech-detail").textContent = "Nota informada: " + res.score + "/10 em criação de sites";
+      document.getElementById("result-commitment").textContent = res.commitment;
+      document.getElementById("result-commitment-detail").textContent = res.hours + " por semana · " + res.weekly;
+      document.getElementById("result-quote").textContent = "“" + res.quote + "”";
+
+      const shareLines = [
+        "*Teste de Nível - Nosso Time*",
+        "Nome: " + memberName,
+        "Cargo indicado: *" + res.role + "*",
+        "Nível técnico: " + res.techLevel + " (Nota " + res.score + "/10)",
+        "Comprometimento: " + res.commitment + " (" + res.hours + " · " + res.weekly + ")",
+        "",
+        "_" + res.quote + "_"
+      ];
+      document.getElementById("btn-whatsapp").href =
+        "https://wa.me/?text=" + encodeURIComponent(shareLines.join("\n"));
+    }
+
+    document.getElementById("btn-restart").addEventListener("click", function () {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      answers = {};
+      currentStep = 0;
+      memberName = "";
+      nameInput.value = "";
+      nameError.classList.add("hidden");
+      headerMeta.textContent = "6 perguntas · menos de 2 min";
+      showScreen(screenStart);
+    });
+  </script>
+</body>
+</html>
