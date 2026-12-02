@@ -10,23 +10,17 @@
   <style>
     :root {
       --bg: #07080f;
-      --surface: rgba(17, 20, 38, 0.94);
       --surface-2: #0a0d1a;
       --border: rgba(148, 163, 184, 0.14);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --purple: #7c3aed;
       --blue: #38bdf8;
-      --blue-strong: #2563eb;
       --green: #34d399;
       --danger: #fb7185;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -36,22 +30,26 @@
       color: var(--text);
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(124, 58, 237, 0.16), transparent 65%),
-        radial-gradient(ellipse 65% 50% at 88% 82%, rgba(37, 99, 235, 0.15), transparent 65%),
+        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(124, 58, 237, 0.15), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 82%, rgba(37, 99, 235, 0.14), transparent 65%),
         radial-gradient(ellipse 50% 40% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 60%);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
 
     header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(7, 8, 15, 0.72);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(7, 8, 15, 0.86);
       backdrop-filter: blur(12px);
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,19 +59,69 @@
     .brand {
       font-family: "Outfit", sans-serif;
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .brand span {
-      color: var(--blue);
+    .brand span { color: var(--blue); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
     }
 
-    .header-meta {
-      font-size: 0.85rem;
+    .nav-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--muted);
+      cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn:hover { color: #f1f5f9; }
+    .nav-btn.active { color: #fff; }
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .btn-header {
+      min-height: 38px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .btn-header { display: none; }
     }
 
     main {
@@ -84,176 +132,168 @@
       padding: 32px 16px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 760px;
-    }
+    .container { width: 100%; max-width: 780px; }
+    .container.wide { max-width: 1024px; }
 
     .card {
-      background: linear-gradient(180deg, rgba(17, 20, 38, 0.94) 0%, rgba(12, 15, 29, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(17, 20, 38, 0.95) 0%, rgba(12, 15, 29, 0.96) 100%);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px;
-      box-shadow:
-        0 24px 60px -15px rgba(3, 4, 10, 0.75),
-        inset 0 0 0 1px rgba(139, 92, 246, 0.08);
-      animation: fadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 26px;
+      box-shadow: 0 24px 60px -15px rgba(3, 4, 10, 0.75);
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @media (min-width: 640px) {
-      .card {
-        padding: 44px;
-      }
+      .card { padding: 40px; }
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
+    .eyebrow { font-size: 0.875rem; font-weight: 500; color: var(--blue); }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
 
-    .eyebrow {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--blue);
-    }
-
-    h1, h2 {
+    h1, h2, h3 {
       font-family: "Outfit", sans-serif;
       letter-spacing: -0.02em;
       text-wrap: balance;
     }
 
     h1 {
-      margin-top: 12px;
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      margin-top: 10px;
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
       line-height: 1.12;
       font-weight: 700;
       color: #fff;
     }
 
     .subtitle {
-      margin-top: 14px;
-      font-size: 1.05rem;
+      margin-top: 12px;
+      font-size: 1rem;
       line-height: 1.6;
       color: #cbd5e1;
     }
 
-    .form-group {
-      margin-top: 32px;
-    }
+    .form-group { margin-top: 28px; }
+    label { display: block; font-size: 0.9rem; font-weight: 500; color: #e2e8f0; margin-bottom: 8px; }
 
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #e2e8f0;
-      margin-bottom: 8px;
-    }
+    .input-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .input-row { flex-direction: row; } }
 
-    .input-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .input-row {
-        flex-direction: row;
-      }
-    }
-
-    input[type="text"] {
-      flex: 1;
-      min-height: 48px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    input[type="text"], select {
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: #090b16;
-      padding: 12px 16px;
-      font-size: 1rem;
+      padding: 10px 14px;
+      font-size: 0.96rem;
       color: #fff;
       font-family: inherit;
-      transition: border-color 0.15s ease;
     }
 
-    input[type="text"]::placeholder {
-      color: #64748b;
-    }
-
-    input[type="text"]:focus {
+    input[type="text"] { flex: 1; }
+    input[type="text"]::placeholder { color: #64748b; }
+    input[type="text"]:focus, select:focus {
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
-    .error-msg {
-      margin-top: 10px;
-      font-size: 0.875rem;
-      color: var(--danger);
-    }
+    .error-msg { margin-top: 10px; font-size: 0.875rem; color: var(--danger); }
 
     .btn-primary {
-      min-height: 48px;
-      padding: 12px 26px;
+      min-height: 46px;
+      padding: 12px 24px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
       color: #fff;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       white-space: nowrap;
-      box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.45), 0 0 20px -6px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.45);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.22); color: #fff; }
+
+    .btn-outline {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
     }
+
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
     .btn-whatsapp {
-      min-height: 48px;
-      padding: 12px 24px;
-      border-radius: 16px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 14px;
       border: 1px solid rgba(52, 211, 153, 0.4);
       background: rgba(16, 185, 129, 0.15);
       color: #a7f3d0;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-whatsapp:hover {
-      background: rgba(16, 185, 129, 0.25);
-      border-color: rgba(52, 211, 153, 0.7);
-      color: #fff;
-    }
+    .btn-whatsapp:hover { background: rgba(16, 185, 129, 0.25); border-color: rgba(52, 211, 153, 0.7); color: #fff; }
 
-    .btn-whatsapp:active {
-      transform: scale(0.98);
+    .link-inline {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .start-highlights {
-      margin-top: 36px;
+      margin-top: 32px;
       padding-top: 24px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: grid;
@@ -262,94 +302,29 @@
     }
 
     @media (min-width: 640px) {
-      .start-highlights {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .start-highlights { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 820px) {
+      .start-highlights { grid-template-columns: repeat(4, 1fr); }
     }
 
-    .highlight-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: #a78bfa;
-    }
+    .highlight-num { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: #a78bfa; }
+    .highlight-title { margin-top: 4px; font-size: 0.9rem; font-weight: 600; color: #e2e8f0; }
+    .highlight-desc { margin-top: 2px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
 
-    .highlight-title {
-      margin-top: 4px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
+    .progress-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+    .progress-track { margin-top: 10px; height: 8px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #6366f1, #38bdf8); transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    .highlight-desc {
-      margin-top: 2px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .question-title { margin-top: 26px; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; color: #fff; }
+    .question-helper { margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
 
-    /* Tela 2 - Perguntas */
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .mono {
-      font-family: "JetBrains Mono", monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      margin-top: 10px;
-      height: 8px;
-      width: 100%;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #8b5cf6, #6366f1, #38bdf8);
-      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .question-title {
-      margin-top: 28px;
-      font-size: clamp(1.35rem, 3vw, 1.85rem);
-      line-height: 1.3;
-      color: #fff;
-    }
-
-    .question-helper {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .scale-grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 560px) {
-      .scale-grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
-    @media (min-width: 720px) {
-      .scale-grid {
-        grid-template-columns: repeat(11, 1fr);
-      }
-    }
+    .scale-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .scale-grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (min-width: 720px) { .scale-grid { grid-template-columns: repeat(11, 1fr); } }
 
     .scale-btn {
-      min-height: 52px;
+      min-height: 48px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: var(--surface-2);
@@ -358,68 +333,41 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .scale-btn:hover {
-      border-color: rgba(167, 139, 250, 0.65);
-      background: rgba(124, 58, 237, 0.15);
-      color: #fff;
-    }
-
+    .scale-btn:hover { border-color: rgba(167, 139, 250, 0.65); background: rgba(124, 58, 237, 0.15); color: #fff; }
     .scale-btn.selected {
       border-color: var(--blue);
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(56, 189, 248, 0.35));
       color: #fff;
-      box-shadow: 0 0 20px -4px rgba(56, 189, 248, 0.55);
     }
 
-    .scale-labels {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .scale-labels { margin-top: 10px; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
 
-    .options-list {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .options-list { margin-top: 22px; display: flex; flex-direction: column; gap: 11px; }
 
     .option-btn {
       width: 100%;
-      min-height: 54px;
-      padding: 14px 18px;
+      min-height: 52px;
+      padding: 13px 16px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(10, 13, 26, 0.9);
       color: #e2e8f0;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 14px;
-      transition: all 0.15s ease;
     }
 
-    .option-btn:hover {
-      border-color: rgba(167, 139, 250, 0.6);
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-    }
-
-    .option-btn.selected {
-      border-color: var(--blue);
-      background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(56, 189, 248, 0.2));
-      color: #fff;
-      box-shadow: 0 0 22px -6px rgba(56, 189, 248, 0.45);
-    }
+    .option-btn:hover { border-color: rgba(167, 139, 250, 0.6); background: rgba(255, 255, 255, 0.04); color: #fff; }
+    .option-btn.selected { border-color: var(--blue); background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(56, 189, 248, 0.2)); color: #fff; }
+    .option-btn.correct { border-color: rgba(52, 211, 153, 0.75); background: rgba(16, 185, 129, 0.15); color: #d1fae5; }
+    .option-btn.wrong { border-color: rgba(251, 113, 133, 0.75); background: rgba(244, 63, 94, 0.15); color: #ffe4e6; }
 
     .option-letter {
       width: 28px;
@@ -436,13 +384,10 @@
       flex-shrink: 0;
     }
 
-    .option-btn.selected .option-letter {
-      background: var(--blue);
-      color: #07080f;
-    }
+    .option-btn.selected .option-letter { background: var(--blue); color: #07080f; }
 
     .quiz-footer {
-      margin-top: 28px;
+      margin-top: 26px;
       padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
@@ -452,7 +397,7 @@
     }
 
     .btn-ghost {
-      min-height: 44px;
+      min-height: 42px;
       padding: 8px 12px;
       border: none;
       background: transparent;
@@ -462,28 +407,67 @@
       font-weight: 500;
       cursor: pointer;
     }
+    .btn-ghost:hover { color: #fff; }
 
-    .btn-ghost:hover {
-      color: #fff;
+    /* Linguagens */
+    .segmented {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #090b16;
+      overflow-x: auto;
+      max-width: 100%;
     }
 
-    .btn-next-inline {
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.15);
-      color: #bae6fd;
+    .seg-btn {
+      min-height: 32px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Tela 3 - Resultado */
+    .seg-btn:hover { color: #fff; }
+    .seg-btn.active { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .seg-btn.active-level { background: linear-gradient(90deg, rgba(124, 58, 237, 0.85), rgba(56, 189, 248, 0.85)); color: #fff; }
+    .seg-btn.active-zero { background: rgba(51, 65, 85, 0.85); color: #f1f5f9; }
+
+    .lang-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 900px) {
+      .lang-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .lang-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Resultado */
     .role-title {
       margin-top: 10px;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
       font-weight: 700;
       background: linear-gradient(90deg, #ffffff, #bae6fd, #c4b5fd);
       -webkit-background-clip: text;
@@ -492,7 +476,7 @@
     }
 
     .metrics-grid {
-      margin-top: 28px;
+      margin-top: 26px;
       padding: 22px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -502,120 +486,119 @@
     }
 
     @media (min-width: 640px) {
-      .metrics-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
-      }
-
-      .metric-right {
-        border-left: 1px solid rgba(255, 255, 255, 0.1);
-        padding-left: 32px;
-      }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .metric-divider { border-left: 1px solid rgba(255, 255, 255, 0.1); padding-left: 24px; }
     }
 
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-value { margin-top: 4px; font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 600; color: #fff; }
+    .metric-detail { margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
 
-    .metric-value {
-      margin-top: 4px;
-      font-family: "Outfit", sans-serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #fff;
+    .lang-bars {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px 28px;
     }
+    @media (min-width: 640px) { .lang-bars { grid-template-columns: repeat(2, 1fr); } }
 
-    .metric-detail {
-      margin-top: 4px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .bar-track { margin-top: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #38bdf8); }
 
-    .quote-box {
-      margin-top: 26px;
-    }
-
-    .quote-label {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #c4b5fd;
-    }
-
-    .quote-text {
-      margin-top: 8px;
-      font-size: 1.12rem;
-      line-height: 1.6;
-      color: #f1f5f9;
-      font-weight: 500;
-    }
+    .quote-box { margin-top: 24px; }
+    .quote-label { font-size: 0.8rem; font-weight: 500; color: #c4b5fd; }
+    .quote-text { margin-top: 8px; font-size: 1.08rem; line-height: 1.6; color: #f1f5f9; font-weight: 500; }
 
     .result-actions {
-      margin-top: 32px;
-      padding-top: 24px;
+      margin-top: 28px;
+      padding-top: 22px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
 
+    .toolbar {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">Teste de Nível <span>·</span> Nosso Time</div>
-      <div class="header-meta" id="header-meta">6 perguntas · menos de 2 min</div>
+      <button type="button" class="brand" id="nav-brand">Teste de Nível <span>·</span> Nosso Time</button>
+      <nav aria-label="Navegação principal">
+        <button type="button" class="nav-btn active" data-section="quiz">Diagnóstico</button>
+        <button type="button" class="nav-btn" data-section="languages">Linguagens</button>
+        <button type="button" class="nav-btn" data-section="team" id="nav-team-btn">Equipe</button>
+      </nav>
+      <button type="button" class="btn-header" id="btn-header-new">Nova Análise</button>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <!-- TELA 1 - INÍCIO -->
+    <div id="main-container" class="container">
+      <!-- TELA 1: INÍCIO -->
       <section id="screen-start" class="card">
-        <p class="eyebrow">Diagnóstico de perfil do time</p>
+        <p class="eyebrow">Diagnóstico técnico e perfil do time</p>
         <h1>Descubra onde você se encaixa no time</h1>
-        <p class="subtitle">Responda com sinceridade, leva menos de 2 minutos</p>
+        <p class="subtitle">Responda com sinceridade sobre sua faixa etária, tempo de programação, domínio em linguagens e disponibilidade. Leva cerca de 2 minutos.</p>
 
         <form id="start-form" class="form-group" novalidate>
           <label for="member-name">Seu nome</label>
           <div class="input-row">
             <input id="member-name" type="text" placeholder="Digite seu nome" maxlength="60" autocomplete="name" />
-            <button type="submit" class="btn-primary">Começar Teste →</button>
+            <button type="submit" class="btn-primary">Começar Análise →</button>
           </div>
-          <p id="name-error" class="error-msg hidden" role="alert">Digite seu nome para começar o teste.</p>
+          <p id="name-error" class="error-msg hidden" role="alert">Digite seu nome para começar o diagnóstico.</p>
         </form>
+
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.9rem; color: var(--muted);">
+          <span>Quer avaliar apenas o nível em código?</span>
+          <button type="button" class="link-inline" id="btn-direct-langs">Abrir avaliação por linguagens</button>
+        </div>
 
         <div class="start-highlights">
           <div>
             <div class="highlight-num">01</div>
-            <div class="highlight-title">Nível técnico real</div>
-            <div class="highlight-desc">Avalie sua segurança prática de 0 a 10.</div>
+            <div class="highlight-title">Idade e experiência</div>
+            <div class="highlight-desc">Faixa etária e tempo real de prática com programação.</div>
           </div>
           <div>
             <div class="highlight-num">02</div>
-            <div class="highlight-title">Cargo ideal no time</div>
-            <div class="highlight-desc">Front-End, Back-End, Design, Vendas ou Marketing.</div>
+            <div class="highlight-title">Nível em linguagens</div>
+            <div class="highlight-desc">HTML, JS, TypeScript, React, Node.js, Python, SQL e mais.</div>
           </div>
           <div>
             <div class="highlight-num">03</div>
+            <div class="highlight-title">Cargo ideal no time</div>
+            <div class="highlight-desc">Front-End, Back-End, Full-Stack, Design, Vendas ou Marketing.</div>
+          </div>
+          <div>
+            <div class="highlight-num">04</div>
             <div class="highlight-title">Ritmo e entregas</div>
             <div class="highlight-desc">Alinhe horas semanais e meta de modelos.</div>
           </div>
         </div>
       </section>
 
-      <!-- TELA 2 - PERGUNTAS -->
+      <!-- TELA 2: PERGUNTAS -->
       <section id="screen-quiz" class="card hidden">
         <div class="progress-header">
-          <span>Pergunta <strong id="step-current" class="mono">1</strong> de <strong class="mono">6</strong></span>
-          <span id="step-percent" class="mono" style="color: #7dd3fc;">17%</span>
+          <span id="quiz-progress-label">Pergunta <strong id="step-current" class="mono">1</strong> de <strong id="step-total" class="mono">9</strong></span>
+          <span id="step-percent" class="mono" style="color: #7dd3fc;">11%</span>
         </div>
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
@@ -623,18 +606,17 @@
 
         <h2 id="question-title" class="question-title"></h2>
         <p id="question-helper" class="question-helper"></p>
-
         <div id="question-body"></div>
 
         <div class="quiz-footer">
           <button type="button" id="btn-back" class="btn-ghost">← Voltar</button>
-          <button type="button" id="btn-next" class="btn-next-inline hidden">Próxima →</button>
+          <button type="button" id="btn-next" class="btn-secondary hidden">Próxima →</button>
         </div>
       </section>
 
-      <!-- TELA 3 - RESULTADO -->
+      <!-- TELA 3: RESULTADO -->
       <section id="screen-result" class="card hidden">
-        <p class="eyebrow" id="result-name-label"></p>
+        <p class="eyebrow" id="result-meta-line"></p>
         <h1 id="result-role" class="role-title"></h1>
         <p id="result-summary" class="subtitle"></p>
 
@@ -642,34 +624,152 @@
           <div>
             <div class="metric-label">Nível técnico</div>
             <div id="result-tech" class="metric-value"></div>
-            <div id="result-tech-detail" class="metric-detail"></div>
+            <div id="result-tech-detail" class="metric-detail mono"></div>
           </div>
-          <div class="metric-right">
-            <div class="metric-label">Nível de comprometimento</div>
+          <div class="metric-divider">
+            <div class="metric-label">Experiência em código</div>
+            <div id="result-exp" class="metric-value" style="font-size: 1.18rem;"></div>
+            <div id="result-age-detail" class="metric-detail"></div>
+          </div>
+          <div class="metric-divider">
+            <div class="metric-label">Comprometimento</div>
             <div id="result-commitment" class="metric-value"></div>
             <div id="result-commitment-detail" class="metric-detail"></div>
           </div>
+          <div class="metric-divider">
+            <div class="metric-label">Foco recomendado</div>
+            <div id="result-stack" class="metric-value" style="font-size: 1.05rem; color: #7dd3fc;"></div>
+            <div class="metric-detail">Base principal no time</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 26px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+            <div>
+              <h2 style="font-size: 1.15rem; color: #fff;">Conhecimento em linguagens específicas</h2>
+              <p id="result-lang-sub" style="margin-top: 4px; font-size: 0.88rem; color: var(--muted);"></p>
+            </div>
+            <button type="button" id="btn-result-test-langs" class="btn-secondary">Validar nível com teste prático</button>
+          </div>
+          <div id="result-lang-bars" class="lang-bars"></div>
         </div>
 
         <div class="quote-box">
-          <div class="quote-label">Mensagem para você</div>
+          <div class="quote-label">Orientação para você</div>
           <p id="result-quote" class="quote-text"></p>
         </div>
 
         <div class="result-actions">
-          <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-            Compartilhar no WhatsApp
-          </a>
-          <button type="button" id="btn-restart" class="btn-primary">
-            Fazer o teste novamente
-          </button>
+          <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Compartilhar no WhatsApp</a>
+          <button type="button" id="btn-restart" class="btn-primary">Fazer o teste novamente</button>
         </div>
+      </section>
+
+      <!-- SEÇÃO DEDICADA: LINGUAGENS ESPECÍFICAS -->
+      <section id="screen-languages" class="card hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px;">
+          <div>
+            <p class="eyebrow">Mapeamento técnico por tecnologia</p>
+            <h1>Nível em Linguagens Específicas</h1>
+            <p class="subtitle">Defina seu nível em cada linguagem e use os testes rápidos de 3 questões para validar seus conhecimentos na prática.</p>
+          </div>
+          <button type="button" id="btn-lang-back" class="btn-outline">Fazer diagnóstico completo</button>
+        </div>
+
+        <div id="lang-catalog-view">
+          <div class="toolbar">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+              <div class="segmented" id="lang-cat-tabs">
+                <button type="button" class="seg-btn active" data-cat="Todas">Todas</button>
+                <button type="button" class="seg-btn" data-cat="Front-End">Front-End</button>
+                <button type="button" class="seg-btn" data-cat="Back-End & Dados">Back-End &amp; Dados</button>
+              </div>
+              <span id="lang-summary-count" class="mono" style="font-size: 0.8rem; color: var(--muted);">0 avaliadas</span>
+            </div>
+            <input id="lang-search" type="text" placeholder="Filtrar linguagem..." style="max-width: 240px; min-height: 40px;" />
+          </div>
+
+          <div id="lang-list" style="margin-top: 12px;"></div>
+
+          <form id="add-custom-lang-form" style="margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <span style="font-size: 0.88rem; color: #cbd5e1; font-weight: 500;">Adicionar outra linguagem:</span>
+            <input id="custom-lang-name" type="text" placeholder="Ex: Go, Kotlin, Swift..." maxlength="30" style="min-height: 40px; min-width: 180px;" />
+            <select id="custom-lang-cat" style="min-height: 40px;">
+              <option value="Front-End">Front-End</option>
+              <option value="Back-End & Dados">Back-End &amp; Dados</option>
+            </select>
+            <button type="submit" class="btn-secondary">Adicionar</button>
+          </form>
+
+          <div style="margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+            <span id="lang-footer-note" style="font-size: 0.86rem; color: var(--muted);">Compartilhe este mapa de linguagens diretamente no WhatsApp.</span>
+            <a id="btn-lang-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Compartilhar linguagens no WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- MINI TESTE PRÁTICO DA LINGUAGEM -->
+        <div id="lang-challenge-view" class="hidden" style="margin-top: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+              <span class="eyebrow">Teste prático de validação</span>
+              <h2 id="challenge-lang-title" style="margin-top: 4px; font-size: 1.6rem; color: #fff;"></h2>
+            </div>
+            <button type="button" id="btn-close-challenge" class="btn-outline">Fechar teste</button>
+          </div>
+          <div id="challenge-body" style="margin-top: 20px;"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: PAINEL DO TIME -->
+      <section id="screen-team" class="card hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px;">
+          <div>
+            <p class="eyebrow">Visão consolidada de encaixe</p>
+            <h1>Painel do Time</h1>
+            <p class="subtitle">Consulte os diagnósticos salvos neste navegador para distribuir demandas entre os integrantes.</p>
+          </div>
+          <button type="button" id="btn-team-new" class="btn-primary">Avaliar novo membro</button>
+        </div>
+
+        <div id="team-toolbar" class="toolbar">
+          <div class="segmented" id="team-role-tabs">
+            <button type="button" class="seg-btn active" data-role="Todos">Todos</button>
+            <button type="button" class="seg-btn" data-role="Dev">Dev</button>
+            <button type="button" class="seg-btn" data-role="Design">Design</button>
+            <button type="button" class="seg-btn" data-role="Comercial">Comercial</button>
+          </div>
+          <input id="team-search" type="text" placeholder="Buscar por nome ou cargo..." style="max-width: 240px; min-height: 40px;" />
+        </div>
+
+        <div id="team-list" style="margin-top: 12px;"></div>
       </section>
     </div>
   </main>
 
   <script>
+    const LEVEL_META = {
+      0: { label: "Não conheço", short: "0 · Nenhum" },
+      1: { label: "Básico", short: "1 · Básico" },
+      2: { label: "Intermediário", short: "2 · Interm." },
+      3: { label: "Avançado", short: "3 · Avançado" },
+      4: { label: "Especialista", short: "4 · Espec." }
+    };
+
     const QUESTIONS = [
+      {
+        id: "ageRange",
+        prompt: "Qual é a sua faixa de idade?",
+        helper: "Ajuda a entender o momento profissional e o perfil do time.",
+        type: "choice",
+        options: ["Menos de 18 anos", "18 a 24 anos", "25 a 34 anos", "35 a 44 anos", "45 anos ou mais"]
+      },
+      {
+        id: "codingExperience",
+        prompt: "Quanto tempo de experiência com programação você tem?",
+        helper: "Considere estudos práticos, projetos pessoais, freelas ou trabalho formal.",
+        type: "choice",
+        options: ["Nenhuma experiência ainda", "Menos de 6 meses", "6 meses a 1 ano", "1 a 3 anos", "Mais de 3 anos"]
+      },
       {
         id: "skillScore",
         prompt: "De 0 a 10, quanto você se sente confortável para fazer um site sozinho hoje?",
@@ -681,110 +781,253 @@
         prompt: "O que você mais sabe fazer?",
         helper: "Escolha a área em que você sente mais facilidade hoje.",
         type: "choice",
-        options: [
-          "Parte visual",
-          "Parte de sistema, agendamento, login",
-          "Design, cores, logo",
-          "Conversar e vender",
-          "Gravar e editar vídeos"
-        ]
+        options: ["Parte visual", "Parte de sistema, agendamento, login", "Design, cores, logo", "Conversar e vender", "Gravar e editar vídeos"]
+      },
+      {
+        id: "languagesMatrix",
+        prompt: "Qual o seu nível de conhecimento nas principais linguagens e tecnologias?",
+        helper: "Marque seu nível atual em cada linguagem que conhece. Se não programa ainda, pode avançar direto.",
+        type: "languages"
       },
       {
         id: "contacts",
         prompt: "Você conhece alguém que tem comércio? Barbearia, salão, lanchonete, loja?",
         helper: "",
         type: "choice",
-        options: [
-          "Sim, conheço vários",
-          "Sim, conheço 1 ou 2",
-          "Não conheço nenhum"
-        ]
+        options: ["Sim, conheço vários", "Sim, conheço 1 ou 2", "Não conheço nenhum"]
       },
       {
         id: "pitchVideo",
         prompt: "Se a gente te der um vídeo pronto do modelo, você conseguiria mostrar para um dono de comércio essa semana?",
         helper: "",
         type: "choice",
-        options: [
-          "Sim, na hora",
-          "Sim, com um pouco de vergonha",
-          "Não, prefiro não vender"
-        ]
+        options: ["Sim, na hora", "Sim, com um pouco de vergonha", "Não, prefiro não vender"]
       },
       {
         id: "hours",
         prompt: "Quantas horas por semana você consegue dedicar de verdade para o time?",
         helper: "",
         type: "choice",
-        options: [
-          "Mais de 10h",
-          "De 5h a 10h",
-          "De 2h a 5h",
-          "Menos de 2h"
-        ]
+        options: ["Mais de 10h", "De 5h a 10h", "De 2h a 5h", "Menos de 2h"]
       },
       {
         id: "weeklyCommitment",
         prompt: "Você topa entregar 1 modelo por semana?",
         helper: "",
         type: "choice",
-        options: [
-          "Sim, com certeza",
-          "Sim, se for simples",
-          "Prefiro ajudar em outra coisa"
+        options: ["Sim, com certeza", "Sim, se for simples", "Prefiro ajudar em outra coisa"]
+      }
+    ];
+
+    const LANGUAGES_CATALOG = [
+      {
+        id: "html-css", name: "HTML & CSS", category: "Front-End",
+        desc: "Estrutura semântica, Flexbox, Grid e responsividade.",
+        questions: [
+          { prompt: "Qual propriedade CSS ativa o layout Flexbox no container pai?", options: ["position: flex", "display: flex", "float: inline", "align: row"], correctIndex: 1, explanation: "display: flex transforma o container em flexível." },
+          { prompt: "Qual tag HTML é semanticamente ideal para a navegação principal?", options: ["<div>", "<section>", "<nav>", "<aside>"], correctIndex: 2, explanation: "<nav> identifica blocos de links de navegação." },
+          { prompt: "No CSS Grid, o que faz repeat(auto-fit, minmax(240px, 1fr))?", options: ["Fixa 240 colunas", "Cria colunas responsivas de no mínimo 240px ajustáveis à largura", "Oculta colunas no mobile", "Define espaçamento entre linhas"], correctIndex: 1, explanation: "auto-fit com minmax cria grades responsivas automáticas." }
+        ]
+      },
+      {
+        id: "javascript", name: "JavaScript", category: "Front-End",
+        desc: "DOM, eventos, arrays e chamadas assíncronas.",
+        questions: [
+          { prompt: "Qual método retorna um novo array apenas com itens que passam em uma condição?", options: ["forEach()", "filter()", "push()", "sort()"], correctIndex: 1, explanation: ".filter() gera um novo array com os itens aprovados no teste." },
+          { prompt: "Para que serve await dentro de uma função async?", options: ["Reiniciar um loop", "Pausar a função até a Promise resolver ou rejeitar", "Converter objeto em JSON", "Travar a aba do navegador"], correctIndex: 1, explanation: "await aguarda a Promise de forma assíncrona sem bloquear a UI." },
+          { prompt: "Qual a diferença prática entre const e let?", options: ["const impede reatribuição da variável; let permite reatribuir", "const só aceita números", "let tem escopo global", "Não há diferença"], correctIndex: 0, explanation: "const bloqueia nova atribuição ao identificador." }
+        ]
+      },
+      {
+        id: "typescript", name: "TypeScript", category: "Front-End",
+        desc: "Tipagem estática, interfaces e segurança em tempo de build.",
+        questions: [
+          { prompt: "Qual o principal benefício do TypeScript?", options: ["Acelerar a internet", "Detectar erros de tipo antes de o código ir para produção", "Substituir o banco de dados", "Gerar CSS automático"], correctIndex: 1, explanation: "TypeScript valida contratos e tipos durante o desenvolvimento." },
+          { prompt: "Como declarar a propriedade age opcional em uma interface?", options: ["age: number | null", "age?: number", "optional age: number", "age = 0"], correctIndex: 1, explanation: "O operador ? torna a propriedade opcional." },
+          { prompt: "Por que preferir unknown em vez de any para dados externos?", options: ["unknown exige validação de tipo antes do uso", "unknown vira string sempre", "any não roda no navegador", "unknown desliga o compilador"], correctIndex: 0, explanation: "unknown mantém segurança de tipos exigindo narrowing." }
+        ]
+      },
+      {
+        id: "react", name: "React", category: "Front-End",
+        desc: "Componentes, hooks de estado/efeito e renderização declarativa.",
+        questions: [
+          { prompt: "Por que passar uma key única ao renderizar listas com .map()?", options: ["Para estilizar o primeiro item", "Para o React identificar itens alterados, adicionados ou removidos", "Porque CSS exige key", "Para ordenar a lista"], correctIndex: 1, explanation: "key dá identidade estável na reconciliação do DOM." },
+          { prompt: "Quando useEffect(() => {...}, []) é executado?", options: ["A cada tecla digitada", "Apenas após a montagem inicial do componente", "Antes do HTML existir", "Só ao clicar em Voltar"], correctIndex: 1, explanation: "Array de dependências vazio [] executa apenas na montagem." },
+          { prompt: "O que ocorre ao mutar estado diretamente com items.push() sem setItems([...items, novo])?", options: ["O React pode não detectar mudança e não re-renderizar a tela", "Apaga o localStorage", "Dobra a velocidade", "Converte array em objeto"], correctIndex: 0, explanation: "O React compara referências para disparar atualizações." }
+        ]
+      },
+      {
+        id: "nodejs", name: "Node.js", category: "Back-End & Dados",
+        desc: "APIs REST, Express, autenticação e middlewares.",
+        questions: [
+          { prompt: "No Express, para que serve um middleware?", options: ["Gerar CSS", "Interceptar requisição/resposta para validar token ou JSON antes de next()", "Substituir SQL", "Renderizar SVG"], correctIndex: 1, explanation: "Middlewares tratam autenticação, validação e logs em cadeia." },
+          { prompt: "Qual status HTTP indica criação de recurso via POST?", options: ["200 OK", "201 Created", "404 Not Found", "500 Error"], correctIndex: 1, explanation: "201 Created sinaliza que um novo recurso foi criado." },
+          { prompt: "Por que segredos de API devem ficar no servidor (.env) e não no front-end?", options: ["Porque o código do navegador é público e inspecionável", "Porque .env só abre no Linux", "Porque o navegador corta strings", "Para reduzir fontes"], correctIndex: 0, explanation: "Qualquer chave enviada ao navegador fica exposta no DevTools." }
+        ]
+      },
+      {
+        id: "python", name: "Python", category: "Back-End & Dados",
+        desc: "Automação, APIs (FastAPI/Django) e manipulação de dados.",
+        questions: [
+          { prompt: "Qual estrutura armazena pares chave/valor em Python?", options: ["list", "tuple", "dict", "set"], correctIndex: 2, explanation: "dict mapeia chaves únicas para valores." },
+          { prompt: "O que faz [x * 2 for x in nums if x > 0]?", options: ["Cria lista com o dobro dos números positivos", "Multiplica negativos", "Apaga a lista original", "Ordena decrescente"], correctIndex: 0, explanation: "List comprehension filtra e transforma iteráveis." },
+          { prompt: "Para que serve um ambiente virtual (venv)?", options: ["Acelerar CPU", "Isolar dependências de cada projeto", "Compilar Python em HTML", "Substituir Git"], correctIndex: 1, explanation: "venv evita conflitos de versões entre projetos." }
+        ]
+      },
+      {
+        id: "sql", name: "SQL", category: "Back-End & Dados",
+        desc: "Consultas, joins e modelagem relacional.",
+        questions: [
+          { prompt: "Qual cláusula filtra linhas antes do agrupamento?", options: ["ORDER BY", "WHERE", "GROUP BY", "LIMIT"], correctIndex: 1, explanation: "WHERE filtra os registros antes de agrupar ou ordenar." },
+          { prompt: "Qual a diferença entre INNER JOIN e LEFT JOIN?", options: ["LEFT JOIN mantém todas as linhas da tabela à esquerda mesmo sem par", "LEFT JOIN ordena alfabeticamente", "INNER JOIN apaga duplicados", "Nenhuma diferença"], correctIndex: 0, explanation: "LEFT JOIN preserva os registros da tabela à esquerda." },
+          { prompt: "Por que usar queries parametrizadas?", options: ["Prevenir ataques de SQL Injection", "Diminuir colunas", "Evitar chaves primárias", "Remover índices"], correctIndex: 0, explanation: "Queries parametrizadas separam código SQL de dados do usuário." }
+        ]
+      },
+      {
+        id: "php", name: "PHP", category: "Back-End & Dados",
+        desc: "Sistemas web, APIs, Laravel e integrações server-side.",
+        questions: [
+          { prompt: "Como variáveis são prefixadas em PHP?", options: ["@", "$", "#", "var"], correctIndex: 1, explanation: "Toda variável em PHP começa com $." },
+          { prompt: "Qual ferramenta gerencia pacotes e autoload no PHP?", options: ["npm", "Composer", "Pip", "Maven"], correctIndex: 1, explanation: "Composer é o gerenciador padrão do ecossistema PHP." },
+          { prompt: "Qual dupla nativa garante hash seguro de senhas em PHP?", options: ["md5() e sha1()", "password_hash() e password_verify()", "base64_encode() e decode()", "crypt_text()"], correctIndex: 1, explanation: "password_hash usa algoritmos seguros com salt automático." }
+        ]
+      },
+      {
+        id: "java", name: "Java", category: "Back-End & Dados",
+        desc: "Orientação a objetos, Spring Boot e sistemas corporativos.",
+        questions: [
+          { prompt: "Qual palavra-chave impede reatribuição de uma variável em Java?", options: ["static", "final", "private", "abstract"], correctIndex: 1, explanation: "final impede que a variável receba outra referência." },
+          { prompt: "Qual o papel de uma Interface em Java?", options: ["Desenhar HTML", "Definir um contrato de métodos para classes implementadoras", "Guardar imagens", "Substituir SQL"], correctIndex: 1, explanation: "Interfaces desacoplam contratos de implementações." },
+          { prompt: "Por que comparar Strings em Java com .equals() em vez de ==?", options: ["== compara referências de memória, .equals() compara o texto", "== só aceita números", ".equals() ignora maiúsculas", "== dá erro no Java 17"], correctIndex: 0, explanation: ".equals() verifica o conteúdo textual da String." }
+        ]
+      },
+      {
+        id: "csharp", name: "C# (.NET)", category: "Back-End & Dados",
+        desc: "APIs ASP.NET Core, tipagem forte e LINQ.",
+        questions: [
+          { prompt: "Para que serve o LINQ em C#?", options: ["Animações CSS", "Consultas e filtros tipados em coleções e dados", "Substituir .NET", "Compactar ZIP"], correctIndex: 1, explanation: "LINQ integra operadores como Where e Select na linguagem." },
+          { prompt: "Qual assinatura recomendada para método async que retorna string?", options: ["async void Buscar()", "async Task<string> Buscar()", "future string Buscar()", "promise<string> Buscar()"], correctIndex: 1, explanation: "Task<T> permite aguardar o retorno e tratar exceções." },
+          { prompt: "Qual o benefício da Injeção de Dependência no ASP.NET Core?", options: ["Acoplar controladores ao banco", "Gerenciar ciclo de vida de serviços e facilitar testes", "Remover HTTP", "Evitar compilação"], correctIndex: 1, explanation: "DI reduz acoplamento e gerencia instâncias por escopo." }
         ]
       }
     ];
 
+    const STORAGE_KEY = "nosso_time_diagnostics_v1";
     const LETTERS = ["A", "B", "C", "D", "E"];
+
+    let activeSection = "quiz";
+    let quizPhase = "start";
     let memberName = "";
     let currentStep = 0;
     let answers = {};
+    let languageRatings = {};
+    let customLanguages = [];
+    let currentResult = null;
+    let teamRoster = loadTeam();
     let advanceTimer = null;
+    let quizLangCat = "Todas";
+    let langPageCat = "Todas";
+    let teamRoleFilter = "Todos";
+    let challengeState = null;
 
-    const screenStart = document.getElementById("screen-start");
-    const screenQuiz = document.getElementById("screen-quiz");
-    const screenResult = document.getElementById("screen-result");
-    const headerMeta = document.getElementById("header-meta");
-    const nameInput = document.getElementById("member-name");
-    const nameError = document.getElementById("name-error");
-
-    function showScreen(target) {
-      screenStart.classList.add("hidden");
-      screenQuiz.classList.add("hidden");
-      screenResult.classList.add("hidden");
-      target.classList.remove("hidden");
+    function loadTeam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
     }
 
-    document.getElementById("start-form").addEventListener("submit", function (e) {
+    function saveTeam() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teamRoster)); } catch {}
+      const btn = document.getElementById("nav-team-btn");
+      btn.textContent = teamRoster.length > 0 ? "Equipe (" + teamRoster.length + ")" : "Equipe";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function resolveLangInfo(id) {
+      const cat = LANGUAGES_CATALOG.find((l) => l.id === id);
+      if (cat) return { id: cat.id, name: cat.name, category: cat.category };
+      const cust = customLanguages.find((l) => l.id === id);
+      if (cust) return cust;
+      return { id, name: id.replace(/^custom-/, "").replace(/-/g, " "), category: "Back-End & Dados" };
+    }
+
+    function navigateTo(section) {
+      activeSection = section;
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.section === section);
+      });
+
+      const container = document.getElementById("main-container");
+      container.classList.toggle("wide", section === "languages" || section === "team" || (section === "quiz" && quizPhase === "result"));
+
+      ["screen-start", "screen-quiz", "screen-result", "screen-languages", "screen-team"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      if (section === "quiz") {
+        if (quizPhase === "start") document.getElementById("screen-start").classList.remove("hidden");
+        if (quizPhase === "questions") { renderQuestion(); document.getElementById("screen-quiz").classList.remove("hidden"); }
+        if (quizPhase === "result") { renderResult(); document.getElementById("screen-result").classList.remove("hidden"); }
+      } else if (section === "languages") {
+        renderLanguagesSection();
+        document.getElementById("screen-languages").classList.remove("hidden");
+      } else if (section === "team") {
+        renderTeamRoster();
+        document.getElementById("screen-team").classList.remove("hidden");
+      }
+    }
+
+    function resetAll() {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      answers = {};
+      languageRatings = {};
+      memberName = "";
+      currentResult = null;
+      currentStep = 0;
+      quizPhase = "start";
+      challengeState = null;
+      document.getElementById("member-name").value = "";
+      document.getElementById("name-error").classList.add("hidden");
+      navigateTo("quiz");
+    }
+
+    document.getElementById("nav-brand").addEventListener("click", () => navigateTo("quiz"));
+    document.getElementById("btn-header-new").addEventListener("click", resetAll);
+    document.getElementById("btn-direct-langs").addEventListener("click", () => navigateTo("languages"));
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.section));
+    });
+
+    document.getElementById("start-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = nameInput.value.trim();
+      const input = document.getElementById("member-name");
+      const val = input.value.trim();
       if (!val) {
-        nameError.classList.remove("hidden");
-        nameInput.focus();
+        document.getElementById("name-error").classList.remove("hidden");
+        input.focus();
         return;
       }
       memberName = val;
-      nameError.classList.add("hidden");
+      document.getElementById("name-error").classList.add("hidden");
       currentStep = 0;
-      renderQuestion();
-      showScreen(screenQuiz);
-    });
-
-    nameInput.addEventListener("input", function () {
-      if (nameInput.value.trim()) {
-        nameError.classList.add("hidden");
-      }
+      quizPhase = "questions";
+      navigateTo("quiz");
     });
 
     function renderQuestion() {
       const q = QUESTIONS[currentStep];
       const percent = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
-
-      headerMeta.textContent =
-        String(currentStep + 1).padStart(2, "0") + " / " + String(QUESTIONS.length).padStart(2, "0");
-
-      document.getElementById("step-current").textContent = currentStep + 1;
+      document.getElementById("quiz-progress-label").innerHTML =
+        escapeHtml(memberName) + ' · Pergunta <strong class="mono">' + (currentStep + 1) + '</strong> de <strong class="mono">' + QUESTIONS.length + '</strong>';
       document.getElementById("step-percent").textContent = percent + "%";
       document.getElementById("progress-fill").style.width = percent + "%";
       document.getElementById("question-title").textContent = q.prompt;
@@ -795,125 +1038,163 @@
 
       const body = document.getElementById("question-body");
       body.innerHTML = "";
-
       const selectedVal = answers[q.id];
 
       if (q.type === "scale") {
         const grid = document.createElement("div");
         grid.className = "scale-grid";
-
         for (let i = 0; i <= 10; i++) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "scale-btn" + (selectedVal === i ? " selected" : "");
           btn.textContent = i;
-          btn.addEventListener("click", function () {
-            selectAnswer(q.id, i);
-          });
+          btn.addEventListener("click", () => selectAnswer(q.id, i));
           grid.appendChild(btn);
         }
-
         const labels = document.createElement("div");
         labels.className = "scale-labels";
-        const left = document.createElement("span");
-        left.textContent = "0 · Nunca fiz um site";
-        const right = document.createElement("span");
-        right.textContent = "10 · Faço sozinho com segurança";
-        labels.appendChild(left);
-        labels.appendChild(right);
-
+        labels.innerHTML = "<span>0 · Nunca fiz um site</span><span>10 · Faço sozinho com segurança</span>";
         body.appendChild(grid);
         body.appendChild(labels);
-      } else {
+      } else if (q.type === "choice") {
         const list = document.createElement("div");
         list.className = "options-list";
-
-        q.options.forEach(function (opt, idx) {
+        q.options.forEach((opt, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "option-btn" + (selectedVal === opt ? " selected" : "");
-
-          const letter = document.createElement("span");
-          letter.className = "option-letter";
-          letter.textContent = LETTERS[idx];
-
-          const text = document.createElement("span");
-          text.textContent = opt;
-
-          btn.appendChild(letter);
-          btn.appendChild(text);
-          btn.addEventListener("click", function () {
-            selectAnswer(q.id, opt);
-          });
-
+          btn.innerHTML = '<span class="option-letter">' + LETTERS[idx] + '</span><span>' + escapeHtml(opt) + '</span>';
+          btn.addEventListener("click", () => selectAnswer(q.id, opt));
           list.appendChild(btn);
         });
-
         body.appendChild(list);
+      } else if (q.type === "languages") {
+        const bar = document.createElement("div");
+        bar.className = "toolbar";
+        const tabs = document.createElement("div");
+        tabs.className = "segmented";
+        ["Todas", "Front-End", "Back-End & Dados"].forEach((cat) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "seg-btn" + (quizLangCat === cat ? " active" : "");
+          b.textContent = cat;
+          b.addEventListener("click", () => { quizLangCat = cat; renderQuestion(); });
+          tabs.appendChild(b);
+        });
+        bar.appendChild(tabs);
+
+        const countMarked = Object.values(languageRatings).filter((r) => r.level > 0).length;
+        const countEl = document.createElement("span");
+        countEl.className = "mono";
+        countEl.style.cssText = "font-size:0.78rem;color:var(--muted)";
+        countEl.textContent = countMarked + (countMarked === 1 ? " marcada" : " marcadas");
+        bar.appendChild(countEl);
+        body.appendChild(bar);
+
+        const listWrap = document.createElement("div");
+        listWrap.style.marginTop = "10px";
+        LANGUAGES_CATALOG.filter((l) => quizLangCat === "Todas" || l.category === quizLangCat).forEach((lang) => {
+          const row = document.createElement("div");
+          row.className = "lang-row";
+          const info = document.createElement("div");
+          info.innerHTML = '<div style="font-size:0.94rem;font-weight:600;color:#fff;">' + escapeHtml(lang.name) + ' <span style="font-weight:400;color:var(--muted);font-size:0.8rem;">· ' + escapeHtml(lang.category) + '</span></div><div style="font-size:0.78rem;color:var(--muted);">' + escapeHtml(lang.desc) + '</div>';
+          const seg = document.createElement("div");
+          seg.className = "segmented";
+          const curLvl = languageRatings[lang.id]?.level || 0;
+          [0, 1, 2, 3, 4].forEach((lvl) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "seg-btn" + (curLvl === lvl ? (lvl === 0 ? " active-zero" : " active-level") : "");
+            btn.textContent = LEVEL_META[lvl].short;
+            btn.addEventListener("click", () => {
+              languageRatings[lang.id] = { ...languageRatings[lang.id], level: lvl };
+              renderQuestion();
+            });
+            seg.appendChild(btn);
+          });
+          row.appendChild(info);
+          row.appendChild(seg);
+          listWrap.appendChild(row);
+        });
+        body.appendChild(listWrap);
       }
 
-      document.getElementById("btn-back").textContent =
-        currentStep === 0 ? "← Voltar ao início" : "← Pergunta anterior";
-
+      document.getElementById("btn-back").textContent = currentStep === 0 ? "← Voltar ao início" : "← Pergunta anterior";
       const btnNext = document.getElementById("btn-next");
-      btnNext.classList.toggle("hidden", selectedVal === undefined);
-      btnNext.textContent =
-        currentStep === QUESTIONS.length - 1 ? "Ver resultado →" : "Próxima →";
+      const showNext = q.type === "languages" || selectedVal !== undefined;
+      btnNext.classList.toggle("hidden", !showNext);
+      const countMarked = Object.values(languageRatings).filter((r) => r.level > 0).length;
+      btnNext.textContent = currentStep === QUESTIONS.length - 1 ? "Ver resultado →" : (q.type === "languages" && countMarked === 0 ? "Não programo / Pular →" : "Próxima →");
     }
 
-    function selectAnswer(id, value) {
+    function selectAnswer(id, val) {
       if (advanceTimer) clearTimeout(advanceTimer);
-      answers[id] = value;
+      answers[id] = val;
       renderQuestion();
-
-      advanceTimer = setTimeout(function () {
+      advanceTimer = setTimeout(() => {
         if (currentStep < QUESTIONS.length - 1) {
           currentStep++;
           renderQuestion();
         } else {
-          renderResult();
-          showScreen(screenResult);
+          finishQuiz();
         }
-      }, 210);
+      }, 200);
     }
 
-    document.getElementById("btn-back").addEventListener("click", function () {
+    document.getElementById("btn-back").addEventListener("click", () => {
       if (advanceTimer) clearTimeout(advanceTimer);
       if (currentStep > 0) {
         currentStep--;
         renderQuestion();
       } else {
-        headerMeta.textContent = "6 perguntas · menos de 2 min";
-        showScreen(screenStart);
+        quizPhase = "start";
+        navigateTo("quiz");
       }
     });
 
-    document.getElementById("btn-next").addEventListener("click", function () {
+    document.getElementById("btn-next").addEventListener("click", () => {
       if (advanceTimer) clearTimeout(advanceTimer);
       if (currentStep < QUESTIONS.length - 1) {
         currentStep++;
         renderQuestion();
       } else {
-        renderResult();
-        showScreen(screenResult);
+        finishQuiz();
       }
     });
 
     function analyzeProfile() {
       const score = Number(answers.skillScore || 0);
-      const spec = answers.specialty;
-      const contacts = answers.contacts;
-      const pitch = answers.pitchVideo;
-      const hours = answers.hours;
-      const weekly = answers.weeklyCommitment;
+      const ageRange = answers.ageRange || "Não informada";
+      const codingExperience = answers.codingExperience || "Nenhuma experiência ainda";
+      const spec = answers.specialty || "Parte visual";
+      const contacts = answers.contacts || "Não conheço nenhum";
+      const pitch = answers.pitchVideo || "Não, prefiro não vender";
+      const hours = answers.hours || "De 2h a 5h";
+      const weekly = answers.weeklyCommitment || "Sim, se for simples";
+      const firstName = memberName.trim().split(/\s+/)[0];
 
-      const firstName = memberName.split(/\s+/)[0];
-      const techLevel = score >= 7 ? "Avançado" : score >= 5 ? "Intermediário" : "Iniciante";
+      const expWeight = { "Nenhuma experiência ainda": 0, "Menos de 6 meses": 1, "6 meses a 1 ano": 2, "1 a 3 anos": 3, "Mais de 3 anos": 4 }[codingExperience] || 0;
+
+      const evaluatedLanguages = Object.entries(languageRatings)
+        .map(([id, data]) => {
+          const info = resolveLangInfo(id);
+          const level = data.recommendedLevel !== undefined ? Math.max(data.level || 0, data.recommendedLevel) : (data.level || 0);
+          return { id, name: info.name, category: info.category, level, testScore: data.testScore, testTotal: data.testTotal };
+        })
+        .filter((l) => l.level > 0)
+        .sort((a, b) => b.level - a.level);
+
+      const maxFront = evaluatedLanguages.filter((l) => l.category === "Front-End").reduce((m, l) => Math.max(m, l.level), 0);
+      const maxBack = evaluatedLanguages.filter((l) => l.category === "Back-End & Dados").reduce((m, l) => Math.max(m, l.level), 0);
+
+      const techIndex = score * 0.55 + expWeight * 1.1 + Math.max(maxFront, maxBack) * 0.65;
+      let techLevel = "Iniciante";
+      if (score >= 7 || (score >= 6 && expWeight >= 3) || techIndex >= 8.2) techLevel = "Avançado";
+      else if (score >= 5 || expWeight >= 2 || Math.max(maxFront, maxBack) >= 2) techLevel = "Intermediário";
 
       const hoursPts = { "Mais de 10h": 3, "De 5h a 10h": 2, "De 2h a 5h": 1, "Menos de 2h": 0 }[hours] || 0;
       const weeklyPts = { "Sim, com certeza": 2, "Sim, se for simples": 1, "Prefiro ajudar em outra coisa": 0 }[weekly] || 0;
-      const totalPts = hoursPts + weeklyPts;
-      const commitment = totalPts >= 4 ? "Alto" : totalPts >= 2 ? "Médio" : "Baixo";
+      const commitment = hoursPts + weeklyPts >= 4 ? "Alto" : hoursPts + weeklyPts >= 2 ? "Médio" : "Baixo";
 
       const hasHigh = score >= 7;
       const hasLow = score <= 4;
@@ -923,10 +1204,11 @@
       const hasGoodHours = hours === "Mais de 10h" || hours === "De 5h a 10h";
 
       let role = "Marketing / Apoio";
-
-      if (spec === "Parte visual" && hasHigh) {
+      if ((spec === "Parte visual" || spec === "Parte de sistema, agendamento, login") && hasHigh && maxFront >= 2 && maxBack >= 2 && expWeight >= 2) {
+        role = "Desenvolvimento Full-Stack";
+      } else if (spec === "Parte visual" && (hasHigh || maxFront >= 2)) {
         role = "Desenvolvimento Front-End";
-      } else if (spec === "Parte de sistema, agendamento, login" && hasHigh) {
+      } else if (spec === "Parte de sistema, agendamento, login" && (hasHigh || maxBack >= 2)) {
         role = "Desenvolvimento Back-End / Sistemas";
       } else if (spec === "Design, cores, logo") {
         role = "Design / UI";
@@ -936,11 +1218,11 @@
         role = "Marketing / Divulgação";
       } else if (hasLow && (hasManyContacts || (hasContacts && hasGoodHours)) && hasGoodHours && willingToSell) {
         role = "Captação / Vendas";
-      } else if (hasLow && !willingToSell) {
+      } else if (hasLow && !willingToSell && expWeight === 0) {
         role = "Marketing / Apoio";
-      } else if (spec === "Parte visual" && score >= 5) {
+      } else if (spec === "Parte visual" && (score >= 5 || expWeight >= 1)) {
         role = "Desenvolvimento Front-End";
-      } else if (spec === "Parte de sistema, agendamento, login" && score >= 5) {
+      } else if (spec === "Parte de sistema, agendamento, login" && (score >= 5 || expWeight >= 1)) {
         role = "Desenvolvimento Back-End / Sistemas";
       } else if (spec === "Conversar e vender" && willingToSell) {
         role = "Captação / Vendas";
@@ -948,87 +1230,423 @@
         role = "Captação / Vendas";
       }
 
+      const stackLabel = evaluatedLanguages.length > 0
+        ? evaluatedLanguages.slice(0, 3).map((l) => l.name).join(" · ")
+        : (role.includes("Front-End") ? "HTML & CSS · JavaScript · React" : role.includes("Back-End") ? "Node.js · SQL · TypeScript" : role.includes("Full-Stack") ? "React · TypeScript · Node.js · SQL" : "Ferramentas visuais e comercial");
+
       const details = {
+        "Desenvolvimento Full-Stack": {
+          summary: "Atuação completa da interface ao banco de dados: páginas responsivas, APIs, login e regras de negócio.",
+          quote: firstName + ", com " + codingExperience.toLowerCase() + " de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
+        },
         "Desenvolvimento Front-End": {
           summary: "Construção das páginas, layout responsivo, animações e experiência visual que o cliente vê na tela.",
-          quote: techLevel === "Avançado"
-            ? firstName + ", você tem o domínio visual e técnico ideal para o Front-End — é quem transforma ideias em sites bonitos e rápidos."
-            : firstName + ", você tem ótima base visual para crescer no Front-End — com os modelos do time, sua evolução vai ser muito rápida."
+          quote: techLevel === "Avançado" ? firstName + ", você tem domínio visual e técnico ideal para o Front-End." : firstName + ", você tem ótima base visual para crescer rápido no Front-End com os modelos do time."
         },
         "Desenvolvimento Back-End / Sistemas": {
           summary: "Estruturação de login, agendamentos, banco de dados, integrações e regras que fazem o sistema rodar.",
-          quote: techLevel === "Avançado"
-            ? firstName + ", você é o pilar técnico do time — sua capacidade de estruturar sistemas e agendamentos gera muito valor para os clientes."
-            : firstName + ", você já pensa como desenvolvedor de sistemas — focando em login e agendamentos, vai agregar demais ao time."
+          quote: techLevel === "Avançado" ? firstName + ", você é o pilar técnico do time para estruturar sistemas e agendamentos." : firstName + ", você pensa como dev de sistemas — focando em login, APIs e agendamentos vai agregar muito."
         },
         "Design / UI": {
-          summary: "Criação da identidade visual dos modelos, paleta de cores, logotipos, tipografia e protótipos de tela.",
-          quote: firstName + ", você tem o olhar criativo que faz nossos projetos se destacarem — é quem dá cara profissional para cada comércio."
+          summary: "Identidade visual dos modelos, paleta de cores, logotipos, tipografia e protótipos de tela.",
+          quote: firstName + ", você tem o olhar criativo que dá cara profissional para cada comércio."
         },
         "Captação / Vendas": {
-          summary: "Conexão direta com donos de comércios locais, apresentação dos vídeos dos modelos e fechamento de novos clientes.",
-          quote: pitch === "Sim, na hora"
-            ? firstName + ", você é o perfil perfeito para Captação — você tem contato e coragem para vender e colocar nossos projetos na rua."
-            : firstName + ", você tem os contatos certos para Captação — com nossos vídeos prontos em mãos, mostrar para os comércios vai ser muito mais fácil."
+          summary: "Conexão direta com donos de comércios locais, apresentação dos vídeos e fechamento de clientes.",
+          quote: pitch === "Sim, na hora" ? firstName + ", você tem contato e coragem para vender e colocar nossos projetos na rua." : firstName + ", com nossos vídeos prontos em mãos, mostrar para os comércios vai ser muito mais fácil."
         },
         "Marketing / Divulgação": {
-          summary: "Produção e edição de vídeos curtos, demonstrações dos modelos e conteúdo que atrai novos comércios.",
-          quote: firstName + ", você domina o formato que mais vende hoje — seus vídeos vão abrir portas e dar munição para o time inteiro fechar clientes."
+          summary: "Produção e edição de vídeos curtos, demonstrações dos modelos e conteúdo que atrai clientes.",
+          quote: firstName + ", seus vídeos vão abrir portas e dar munição para o time inteiro fechar clientes."
         },
         "Marketing / Apoio": {
-          summary: "Suporte na divulgação, pesquisa de comércios, organização de demandas e apoio estratégico enquanto ganha ritmo técnico.",
-          quote: firstName + ", todo time forte precisa de retaguarda — você pode apoiar na divulgação e organização enquanto ganha segurança para assumir novos desafios."
+          summary: "Suporte na divulgação, pesquisa de comércios e organização de demandas enquanto ganha ritmo técnico.",
+          quote: firstName + ", você pode apoiar na divulgação e organização enquanto ganha segurança para assumir novos desafios."
         }
       };
 
       return {
-        role,
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        memberName: memberName.trim(),
+        ageRange, codingExperience, role,
         summary: details[role].summary,
         quote: details[role].quote,
-        techLevel,
-        commitment,
-        score,
-        hours,
-        weekly
+        techLevel, commitment, score, hours, weekly,
+        recommendedStack: stackLabel,
+        topLanguages: evaluatedLanguages,
+        answersSnapshot: { ...answers }
       };
     }
 
-    function renderResult() {
-      const res = analyzeProfile();
-      headerMeta.textContent = "Análise concluída";
+    function finishQuiz() {
+      currentResult = analyzeProfile();
+      teamRoster.unshift(currentResult);
+      saveTeam();
+      quizPhase = "result";
+      navigateTo("quiz");
+    }
 
-      document.getElementById("result-name-label").textContent = "Perfil analisado · " + memberName;
-      document.getElementById("result-role").textContent = res.role;
-      document.getElementById("result-summary").textContent = res.summary;
-      document.getElementById("result-tech").textContent = res.techLevel;
-      document.getElementById("result-tech-detail").textContent = "Nota informada: " + res.score + "/10 em criação de sites";
-      document.getElementById("result-commitment").textContent = res.commitment;
-      document.getElementById("result-commitment-detail").textContent = res.hours + " por semana · " + res.weekly;
-      document.getElementById("result-quote").textContent = "“" + res.quote + "”";
-
-      const shareLines = [
+    function buildWhatsappUrl(res) {
+      const langText = res.topLanguages.length > 0
+        ? res.topLanguages.slice(0, 5).map((l) => "- " + l.name + ": " + LEVEL_META[l.level].label + (l.testScore !== undefined ? " [Teste: " + l.testScore + "/" + l.testTotal + "]" : "")).join("\n")
+        : "- Nenhuma linguagem marcada ainda";
+      const text = [
         "*Teste de Nível - Nosso Time*",
-        "Nome: " + memberName,
+        "Nome: " + res.memberName,
+        "Faixa de idade: " + res.ageRange,
+        "Experiência em programação: " + res.codingExperience,
         "Cargo indicado: *" + res.role + "*",
         "Nível técnico: " + res.techLevel + " (Nota " + res.score + "/10)",
         "Comprometimento: " + res.commitment + " (" + res.hours + " · " + res.weekly + ")",
         "",
+        "*Linguagens avaliadas:*",
+        langText,
+        "",
         "_" + res.quote + "_"
-      ];
-      document.getElementById("btn-whatsapp").href =
-        "https://wa.me/?text=" + encodeURIComponent(shareLines.join("\n"));
+      ].join("\n");
+      return "https://wa.me/?text=" + encodeURIComponent(text);
     }
 
-    document.getElementById("btn-restart").addEventListener("click", function () {
-      if (advanceTimer) clearTimeout(advanceTimer);
-      answers = {};
-      currentStep = 0;
-      memberName = "";
-      nameInput.value = "";
-      nameError.classList.add("hidden");
-      headerMeta.textContent = "6 perguntas · menos de 2 min";
-      showScreen(screenStart);
+    function renderResult() {
+      if (!currentResult) return;
+      document.getElementById("result-meta-line").textContent =
+        "Perfil analisado · " + currentResult.memberName + " · " + currentResult.ageRange + " · " + currentResult.codingExperience;
+      document.getElementById("result-role").textContent = currentResult.role;
+      document.getElementById("result-summary").textContent = currentResult.summary;
+      document.getElementById("result-tech").textContent = currentResult.techLevel;
+      document.getElementById("result-tech-detail").textContent = "Nota " + currentResult.score + "/10 em sites";
+      document.getElementById("result-exp").textContent = currentResult.codingExperience;
+      document.getElementById("result-age-detail").textContent = "Faixa: " + currentResult.ageRange;
+      document.getElementById("result-commitment").textContent = currentResult.commitment;
+      document.getElementById("result-commitment-detail").textContent = currentResult.hours + " · " + currentResult.weekly;
+      document.getElementById("result-stack").textContent = currentResult.recommendedStack;
+      document.getElementById("result-quote").textContent = "“" + currentResult.quote + "”";
+      document.getElementById("btn-whatsapp").href = buildWhatsappUrl(currentResult);
+
+      const sub = document.getElementById("result-lang-sub");
+      const bars = document.getElementById("result-lang-bars");
+      bars.innerHTML = "";
+      if (currentResult.topLanguages.length === 0) {
+        sub.textContent = "Nenhuma linguagem marcada ainda. Você pode avaliar ou testar suas linguagens na seção dedicada.";
+      } else {
+        sub.textContent = "Resumo das linguagens avaliadas e testes práticos concluídos.";
+        currentResult.topLanguages.forEach((l) => {
+          const item = document.createElement("div");
+          const scoreTxt = l.testScore !== undefined ? " (" + l.testScore + "/" + l.testTotal + ")" : "";
+          item.innerHTML =
+            '<div style="display:flex;justify-content:space-between;font-size:0.88rem;">' +
+              '<span style="font-weight:500;color:#f1f5f9;">' + escapeHtml(l.name) + ' <span style="color:var(--muted);font-size:0.78rem;">· ' + escapeHtml(l.category) + '</span></span>' +
+              '<span class="mono" style="font-size:0.78rem;color:#7dd3fc;">' + LEVEL_META[l.level].label + scoreTxt + '</span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + ((l.level / 4) * 100) + '%"></div></div>';
+          bars.appendChild(item);
+        });
+      }
+    }
+
+    document.getElementById("btn-result-test-langs").addEventListener("click", () => navigateTo("languages"));
+    document.getElementById("btn-restart").addEventListener("click", resetAll);
+
+    // SEÇÃO DEDICADA DE LINGUAGENS
+    function syncActiveResult() {
+      if (quizPhase === "result" && currentResult) {
+        const updated = analyzeProfile();
+        updated.id = currentResult.id;
+        currentResult = updated;
+        teamRoster = teamRoster.map((m) => (m.id === updated.id ? updated : m));
+        saveTeam();
+      }
+    }
+
+    function renderLanguagesSection() {
+      const catView = document.getElementById("lang-catalog-view");
+      const chalView = document.getElementById("lang-challenge-view");
+      const backBtn = document.getElementById("btn-lang-back");
+      backBtn.textContent = quizPhase === "result" && currentResult ? "← Voltar ao resultado" : "Fazer diagnóstico completo";
+
+      if (challengeState) {
+        catView.classList.add("hidden");
+        chalView.classList.remove("hidden");
+        renderChallenge();
+        return;
+      }
+
+      chalView.classList.add("hidden");
+      catView.classList.remove("hidden");
+
+      const query = document.getElementById("lang-search").value.trim().toLowerCase();
+      const allItems = [
+        ...LANGUAGES_CATALOG.map((l) => ({ ...l, isCustom: false })),
+        ...customLanguages.map((c) => ({ ...c, desc: "Linguagem adicionada manualmente.", isCustom: true }))
+      ];
+
+      const filtered = allItems.filter((l) => (langPageCat === "Todas" || l.category === langPageCat) && l.name.toLowerCase().includes(query));
+      const evaluatedCount = Object.values(languageRatings).filter((r) => r.level > 0).length;
+      const testedCount = Object.values(languageRatings).filter((r) => r.testScore !== undefined).length;
+      document.getElementById("lang-summary-count").textContent = evaluatedCount + " avaliadas · " + testedCount + " validadas";
+
+      const list = document.getElementById("lang-list");
+      list.innerHTML = "";
+      filtered.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "lang-row";
+        const data = languageRatings[item.id] || { level: 0 };
+        const left = document.createElement("div");
+        const testBadge = data.testScore !== undefined ? ' <span class="mono" style="color:#34d399;font-size:0.78rem;">· Teste: ' + data.testScore + '/' + data.testTotal + '</span>' : "";
+        left.innerHTML = '<div style="font-size:0.98rem;font-weight:600;color:#fff;">' + escapeHtml(item.name) + ' <span style="font-weight:400;color:var(--muted);font-size:0.8rem;">· ' + escapeHtml(item.category) + '</span>' + testBadge + '</div><div style="font-size:0.78rem;color:var(--muted);">' + escapeHtml(item.desc) + '</div>';
+
+        const controls = document.createElement("div");
+        controls.className = "lang-controls";
+        const seg = document.createElement("div");
+        seg.className = "segmented";
+        [0, 1, 2, 3, 4].forEach((lvl) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn" + (data.level === lvl ? (lvl === 0 ? " active-zero" : " active-level") : "");
+          btn.textContent = LEVEL_META[lvl].short;
+          btn.addEventListener("click", () => {
+            languageRatings[item.id] = { ...languageRatings[item.id], level: lvl };
+            syncActiveResult();
+            renderLanguagesSection();
+          });
+          seg.appendChild(btn);
+        });
+        controls.appendChild(seg);
+
+        if (!item.isCustom && item.questions) {
+          const testBtn = document.createElement("button");
+          testBtn.type = "button";
+          testBtn.className = "btn-outline";
+          testBtn.textContent = data.testScore !== undefined ? "Refazer teste" : "Testar (3 questões)";
+          testBtn.addEventListener("click", () => {
+            challengeState = { lang: item, step: 0, picked: null, correct: 0, done: false };
+            renderLanguagesSection();
+          });
+          controls.appendChild(testBtn);
+        }
+
+        row.appendChild(left);
+        row.appendChild(controls);
+        list.appendChild(row);
+      });
+
+      const shareLines = [
+        "*Avaliação de Linguagens - Nosso Time*",
+        memberName ? "Membro: " + memberName : "Membro: Avaliação Individual",
+        "",
+        ...Object.entries(languageRatings)
+          .filter(([, d]) => d.level > 0 || d.testScore !== undefined)
+          .map(([id, d]) => "- " + resolveLangInfo(id).name + ": *" + LEVEL_META[d.level || 0].label + "*" + (d.testScore !== undefined ? " (Teste " + d.testScore + "/" + d.testTotal + ")" : ""))
+      ];
+      document.getElementById("btn-lang-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(shareLines.join("\n"));
+    }
+
+    function renderChallenge() {
+      const { lang, step, picked, correct, done } = challengeState;
+      document.getElementById("challenge-lang-title").textContent = lang.name;
+      const body = document.getElementById("challenge-body");
+      body.innerHTML = "";
+
+      if (done) {
+        const suggested = correct >= 3 ? 3 : correct === 2 ? 2 : 1;
+        body.innerHTML =
+          '<p class="eyebrow">Resultado do teste prático</p>' +
+          '<div class="mono" style="margin-top:8px;font-size:1.8rem;font-weight:700;color:#fff;">' + correct + ' de ' + lang.questions.length + ' acertos</div>' +
+          '<p class="subtitle">Nível sugerido pela validação prática em ' + escapeHtml(lang.name) + ': <strong style="color:#fff;">' + LEVEL_META[suggested].label + '</strong>.</p>';
+        const actions = document.createElement("div");
+        actions.style.cssText = "margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;";
+        const applyBtn = document.createElement("button");
+        applyBtn.type = "button";
+        applyBtn.className = "btn-primary";
+        applyBtn.textContent = "Aplicar nível " + LEVEL_META[suggested].label + " e voltar";
+        applyBtn.addEventListener("click", () => {
+          languageRatings[lang.id] = { ...languageRatings[lang.id], level: suggested, testScore: correct, testTotal: lang.questions.length, recommendedLevel: suggested };
+          syncActiveResult();
+          challengeState = null;
+          renderLanguagesSection();
+        });
+        const keepBtn = document.createElement("button");
+        keepBtn.type = "button";
+        keepBtn.className = "btn-outline";
+        keepBtn.textContent = "Manter nível atual";
+        keepBtn.addEventListener("click", () => {
+          languageRatings[lang.id] = { level: languageRatings[lang.id]?.level || suggested, testScore: correct, testTotal: lang.questions.length, recommendedLevel: suggested };
+          syncActiveResult();
+          challengeState = null;
+          renderLanguagesSection();
+        });
+        actions.appendChild(applyBtn);
+        actions.appendChild(keepBtn);
+        body.appendChild(actions);
+        return;
+      }
+
+      const q = lang.questions[step];
+      const header = document.createElement("div");
+      header.style.cssText = "display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);";
+      header.innerHTML = '<span>Questão <strong class="mono">' + (step + 1) + '</strong> de <strong class="mono">' + lang.questions.length + '</strong></span><span class="mono" style="color:#7dd3fc;">Acertos: ' + correct + '/' + lang.questions.length + '</span>';
+      body.appendChild(header);
+
+      const title = document.createElement("h3");
+      title.style.cssText = "margin-top:14px;font-size:1.25rem;color:#fff;line-height:1.35;";
+      title.textContent = q.prompt;
+      body.appendChild(title);
+
+      const opts = document.createElement("div");
+      opts.className = "options-list";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (picked !== null) {
+          btn.disabled = true;
+          if (idx === q.correctIndex) btn.classList.add("correct");
+          else if (idx === picked) btn.classList.add("wrong");
+        }
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (challengeState.picked !== null) return;
+          challengeState.picked = idx;
+          if (idx === q.correctIndex) challengeState.correct++;
+          renderChallenge();
+        });
+        opts.appendChild(btn);
+      });
+      body.appendChild(opts);
+
+      if (picked !== null) {
+        const exp = document.createElement("div");
+        exp.style.cssText = "margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);";
+        exp.innerHTML = '<p style="font-size:0.9rem;color:#cbd5e1;line-height:1.5;"><strong style="color:#fff;">Explicação:</strong> ' + escapeHtml(q.explanation) + '</p>';
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn-primary";
+        nextBtn.style.marginTop = "14px";
+        nextBtn.textContent = step < lang.questions.length - 1 ? "Próxima questão →" : "Concluir teste";
+        nextBtn.addEventListener("click", () => {
+          if (step < lang.questions.length - 1) {
+            challengeState.step++;
+            challengeState.picked = null;
+          } else {
+            challengeState.done = true;
+          }
+          renderChallenge();
+        });
+        exp.appendChild(nextBtn);
+        body.appendChild(exp);
+      }
+    }
+
+    document.getElementById("btn-lang-back").addEventListener("click", () => {
+      challengeState = null;
+      if (quizPhase === "result" && currentResult) navigateTo("quiz");
+      else resetAll();
     });
+    document.getElementById("btn-close-challenge").addEventListener("click", () => { challengeState = null; renderLanguagesSection(); });
+    document.getElementById("lang-search").addEventListener("input", renderLanguagesSection);
+    document.querySelectorAll("#lang-cat-tabs .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        langPageCat = b.dataset.cat;
+        document.querySelectorAll("#lang-cat-tabs .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderLanguagesSection();
+      });
+    });
+
+    document.getElementById("add-custom-lang-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("custom-lang-name");
+      const name = input.value.trim();
+      const category = document.getElementById("custom-lang-cat").value;
+      if (!name) return;
+      const id = "custom-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      if (!customLanguages.some((c) => c.id === id)) {
+        customLanguages.push({ id, name, category });
+        languageRatings[id] = { level: 1 };
+      }
+      input.value = "";
+      renderLanguagesSection();
+    });
+
+    // PAINEL DO TIME
+    function renderTeamRoster() {
+      const list = document.getElementById("team-list");
+      const toolbar = document.getElementById("team-toolbar");
+      list.innerHTML = "";
+      if (teamRoster.length === 0) {
+        toolbar.classList.add("hidden");
+        list.innerHTML = '<div style="padding:48px 0;text-align:center;"><h2 style="color:#fff;">Nenhum membro avaliado ainda</h2><p class="subtitle">Quando um integrante concluir o diagnóstico, a ficha completa aparecerá aqui.</p></div>';
+        return;
+      }
+      toolbar.classList.remove("hidden");
+      const q = document.getElementById("team-search").value.trim().toLowerCase();
+      const filtered = teamRoster.filter((m) => {
+        const matchQ = m.memberName.toLowerCase().includes(q) || m.role.toLowerCase().includes(q);
+        const matchRole = teamRoleFilter === "Todos" || (teamRoleFilter === "Dev" ? m.role.includes("Desenvolvimento") : teamRoleFilter === "Design" ? m.role.includes("Design") : m.role.includes("Captação") || m.role.includes("Marketing"));
+        return matchQ && matchRole;
+      });
+
+      filtered.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = "lang-row";
+        const langs = m.topLanguages.length > 0 ? m.topLanguages.slice(0, 3).map((l) => l.name + " (" + LEVEL_META[l.level].label + ")").join(" · ") : "Sem linguagens marcadas";
+        const info = document.createElement("div");
+        info.innerHTML =
+          '<div style="font-size:1.05rem;font-weight:600;color:#fff;">' + escapeHtml(m.memberName) + ' <span style="color:var(--muted);">·</span> <span style="color:#7dd3fc;font-size:0.92rem;">' + escapeHtml(m.role) + '</span></div>' +
+          '<div style="margin-top:4px;font-size:0.8rem;color:var(--muted);">' + escapeHtml(m.ageRange) + ' · Exp: ' + escapeHtml(m.codingExperience) + ' · Site ' + m.score + '/10 (' + m.techLevel + ') · Comprometimento ' + m.commitment + '</div>' +
+          '<div style="margin-top:4px;font-size:0.8rem;color:#cbd5e1;">Linguagens: ' + escapeHtml(langs) + '</div>';
+
+        const actions = document.createElement("div");
+        actions.className = "lang-controls";
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn-outline";
+        viewBtn.textContent = "Ver ficha";
+        viewBtn.addEventListener("click", () => {
+          currentResult = m;
+          memberName = m.memberName;
+          answers = m.answersSnapshot || { ageRange: m.ageRange, codingExperience: m.codingExperience, skillScore: m.score, hours: m.hours, weeklyCommitment: m.weekly };
+          languageRatings = {};
+          m.topLanguages.forEach((l) => { languageRatings[l.id] = { level: l.level, testScore: l.testScore, testTotal: l.testTotal }; });
+          quizPhase = "result";
+          navigateTo("quiz");
+        });
+        const wa = document.createElement("a");
+        wa.href = buildWhatsappUrl(m);
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.className = "btn-whatsapp";
+        wa.style.cssText = "min-height:40px;padding:8px 14px;font-size:0.84rem;";
+        wa.textContent = "WhatsApp";
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-outline";
+        del.style.color = "#fb7185";
+        del.textContent = "Excluir";
+        del.addEventListener("click", () => {
+          teamRoster = teamRoster.filter((x) => x.id !== m.id);
+          saveTeam();
+          renderTeamRoster();
+        });
+        actions.appendChild(viewBtn);
+        actions.appendChild(wa);
+        actions.appendChild(del);
+        row.appendChild(info);
+        row.appendChild(actions);
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("btn-team-new").addEventListener("click", resetAll);
+    document.getElementById("team-search").addEventListener("input", renderTeamRoster);
+    document.querySelectorAll("#team-role-tabs .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        teamRoleFilter = b.dataset.role;
+        document.querySelectorAll("#team-role-tabs .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderTeamRoster();
+      });
+    });
+
+    saveTeam();
   </script>
 </body>
 </html>
